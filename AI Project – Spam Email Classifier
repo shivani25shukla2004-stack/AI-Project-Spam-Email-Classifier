@@ -1,0 +1,14 @@
+from sklearn.feature_extraction.text import CountVectorizer
+from sklearn.naive_bayes import MultinomialNB
+
+emails = ["Win money now", "Hello friend", "Claim your prize"]
+labels = [1, 0, 1]
+
+cv = CountVectorizer()
+X = cv.fit_transform(emails)
+
+model = MultinomialNB()
+model.fit(X, labels)
+
+test = cv.transform(["Win prize"])
+print("Spam" if model.predict(test)[0] else "Not Spam")
